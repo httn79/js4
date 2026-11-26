@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3.2.1 - Hiệu chỉnh theo sự kiện chuột</title>
+    <style>
+        #myDiv {
+            width: 200px;
+            padding: 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        img {
+            width: 200px;
+            height: 150px;
+            transition: transform 0.2s;
+            display: block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Luyện tập DOM & Sự kiện chuột</h2>
+
+    <!-- 1. Thẻ div thay đổi nội dung khi di chuột -->
+    <div id="myDiv" onmouseover="doiChuVao()" onmouseout="doiChuRa()">Hover Me</div>
+
+    <!-- 2. Hình ảnh tăng 10% kích thước khi di chuột -->
+    <img id="myImg" src="https://placeholder.com" 
+         onmouseover="phongTo()" onmouseout="thuNho()" alt="Hình minh họa">
+
+    <!-- 3. Button hiển thị ngày giờ hiện tại -->
+    <button onclick="hienThiNgayGio()">Xem ngày giờ hiện tại</button>
+    <p id="ngayGio"></p>
+
+    <!-- 4. Textbox chuyển chữ IN HOA -->
+    <label for="txtInput">Nhập chữ thường: </label>
+    <input type="text" id="txtInput" onkeyup="chuyenInHoa()" placeholder="Nhập văn bản...">
+    <button onclick="chuyenInHoa()">Chuyển IN HOA</button>
+
+    <script>
+        // 1. Sự kiện thẻ div
+        function doiChuVao() {
+            document.getElementById("myDiv").innerText = "Mouse Event";
+        }
+        function doiChuRa() {
+            document.getElementById("myDiv").innerText = "Hover Me";
+        }
+
+        // 2. Sự kiện hình ảnh tăng 10%
+        function phongTo() {
+            let img = document.getElementById("myImg");
+            img.style.width = (200 * 1.1) + "px";
+            img.style.height = (150 * 1.1) + "px";
+        }
+        function thuNho() {
+            let img = document.getElementById("myImg");
+            img.style.width = "200px";
+            img.style.height = "150px";
+        }
+
+        // 3. Hiển thị thông báo ngày giờ hiện tại
+        function hienThiNgayGio() {
+            let now = new Date();
+            alert("Ngày giờ hiện tại là: " + now.toLocaleString("vi-VN"));
+            document.getElementById("ngayGio").innerText = "Thời gian: " + now.toLocaleString("vi-VN");
+        }
+
+        // 4. Chuyển nội dung textbox sang chữ IN HOA
+        function chuyenInHoa() {
+            let input = document.getElementById("txtInput");
+            input.value = input.value.toUpperCase();
+        }
+    </script>
+</body>
+</html>
